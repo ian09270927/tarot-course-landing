@@ -368,6 +368,7 @@
             transition: transform 0.3s ease;
         }
         
+        .faq-question[aria-expanded="true"]::before { transform: rotate(90deg); }
         .faq-answer {
             color: var(--light);
             line-height: 1.8;
@@ -489,8 +490,8 @@
                     <div class="tagline">掌握塔羅奧秘，開啟直覺之門</div>
                     <p class="short-desc">透過 1 對 1 實體課程，學習塔羅牌的深層含義與解讀技巧。無論初學或進階，我們根據您的進度客製化教學。</p>
                     <div class="cta-group">
-                        <a href="https://example.com/apply" class="cta-btn cta-primary">立即了解報名</a>
-                        <a href="https://example.com/courses" class="cta-btn cta-secondary">回到課程列表</a>
+                        <a href="#questions" class="cta-btn cta-primary">查看報名問答</a>
+                        <a href="#outline" class="cta-btn cta-secondary">查看課程大綱</a>
                     </div>
                 </div>
             </div>
@@ -525,7 +526,7 @@
         </section>
         
         <!-- 課程大綱 -->
-        <section class="section">
+        <section class="section" id="outline">
             <div class="container">
                 <h2 class="section-title">課程大綱</h2>
                 <div class="card">
@@ -600,7 +601,7 @@
         </section>
         
         <!-- FAQ -->
-        <section class="section">
+        <section class="section" id="questions">
             <div class="container">
                 <h2 class="section-title">常見問題</h2>
                 <div class="faq-item">
@@ -613,7 +614,7 @@
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">課程費用是多少？</div>
-                    <div class="faq-answer">詳細費用資訊請在報名表中查詢，或直接與我們聯繫。我們提供多種套餐選擇。</div>
+                    <div class="faq-answer">本頁提供課程介紹，尚未開放線上報名。費用與報名方式請以主辦方公告為準。</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">學完後可以幫他人進行占卜嗎？</div>
@@ -635,8 +636,8 @@
             <div class="footer-content">
                 <h2>準備好開啟命理之旅了嗎？</h2>
                 <div class="footer-cta">
-                    <a href="https://example.com/apply" class="cta-btn cta-primary">立即了解報名</a>
-                    <a href="https://example.com/courses" class="cta-btn cta-secondary">回到課程列表</a>
+                    <a href="#questions" class="cta-btn cta-primary">查看報名問答</a>
+                    <a href="#outline" class="cta-btn cta-secondary">查看課程大綱</a>
                 </div>
                 <p class="footer-text">© 2026 塔羅牌教學課程. 保留所有權利。</p>
             </div>
@@ -645,10 +646,22 @@
     
     <script>
         // 簡單的 FAQ 互動
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', function() {
-                const answer = this.nextElementSibling;
-                answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+        document.querySelectorAll('.faq-question').forEach((question, i) => {
+            const answer = question.nextElementSibling;
+            answer.id = 'answer-' + i;
+            question.tabIndex = 0;
+            question.setAttribute('role', 'button');
+            question.setAttribute('aria-controls', answer.id);
+            question.setAttribute('aria-expanded', 'true');
+            question.addEventListener('click', () => {
+                answer.hidden = !answer.hidden;
+                question.setAttribute('aria-expanded', String(!answer.hidden));
+            });
+            question.addEventListener('keydown', event => {
+                if (event.key === ' ' || event.key === 'Enter') {
+                    event.preventDefault();
+                    question.click();
+                }
             });
         });
     </script>
